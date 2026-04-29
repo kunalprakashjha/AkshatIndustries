@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akshat Industries — Engineering the Future of Construction</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ==================== RESET & BASE ==================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --orange: #FF6500;
+      --orange-light: #FF8C42;
+      --orange-dark: #CC5200;
+      --dark: #0E0E0E;
+      --dark-2: #161616;
+      --dark-3: #1F1F1F;
+      --dark-4: #2A2A2A;
+      --grey: #3D3D3D;
+      --mid: #7A7A7A;
+      --light: #C8C8C8;
+      --white: #F5F5F0;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-sub: 'Barlow Condensed', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ==================== SCROLLBAR ==================== */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--dark-2); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+    /* ==================== NAVBAR ==================== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 72px;
+      transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+    }
+    #navbar.scrolled {
+      background: rgba(10,10,10,0.96);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 2px 40px rgba(0,0,0,0.6);
+      border-bottom: 1px solid rgba(255,101,0,0.15);
+    }
+    .nav-logo {
+      display: flex; align-items: baseline; gap: 6px;
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .nav-logo .logo-akshat { color: var(--orange); font-size: 1.8rem; }
+    .nav-logo .logo-industries { color: #888; font-size: 1rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+      font-family: var(--font-sub); font-size: 1rem; letter-spacing: 0.08em; font-weight: 600; text-transform: uppercase;
+    }
+    .nav-links a {
+      color: var(--light); padding: 4px 0; border-bottom: 2px solid transparent;
+      transition: color 0.25s, border-color 0.25s;
+    }
+    .nav-links a:hover { color: var(--orange); border-color: var(--orange); }
+    .nav-cta {
+      background: var(--orange); color: #fff;
+      padding: 10px 22px; border-radius: 3px;
+      font-family: var(--font-sub); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--orange-light); transform: translateY(-1px); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+    }
+    .hamburger span { width: 26px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 999;
+      background: rgba(10,10,10,0.98); backdrop-filter: blur(20px);
+      border-bottom: 2px solid var(--orange);
+      padding: 2rem 5vw;
+      flex-direction: column; gap: 1.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-sub); font-size: 1.4rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--light);
+      padding: 0.5rem 0; border-bottom: 1px solid var(--dark-4);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--orange); }
+
+    /* ==================== SECTION BASE ==================== */
+    section { padding: 100px 5vw; }
+    .section-label {
+      font-family: var(--font-sub); font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange);
+      display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: ''; display: block; width: 32px; height: 2px; background: var(--orange);
+    }
+    .section-title {
+      font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1.0; letter-spacing: 0.03em; color: var(--white); margin-bottom: 1.5rem;
+    }
+    .section-title span { color: var(--orange); }
+    .section-body {
+      font-size: 1.05rem; color: var(--mid); line-height: 1.8; max-width: 640px;
+    }
+
+    /* ==================== HERO ==================== */
+    #home {
+      position: relative; min-height: 100vh; padding: 0;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1800&q=80');
+      background-size: cover; background-position: center;
+      filter: brightness(0.25);
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(14,14,14,0.9) 40%, rgba(255,101,0,0.08) 100%);
+    }
+    .hero-grid-overlay {
+      position: absolute; inset: 0; z-index: 1; opacity: 0.04;
+      background-image: linear-gradient(var(--grey) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--grey) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 5vw; padding-top: 140px;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,101,0,0.1); border: 1px solid rgba(255,101,0,0.4);
+      color: var(--orange); padding: 7px 16px; border-radius: 2px;
+      font-family: var(--font-sub); font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-title {
+      font-family: var(--font-display); font-size: clamp(3.5rem, 8vw, 9rem);
+      line-height: 0.95; letter-spacing: 0.02em; color: var(--white);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+    .hero-title .highlight { color: var(--orange); }
+    .hero-subtitle {
+      font-size: 1.1rem; color: var(--light); max-width: 520px; line-height: 1.7;
+      margin-bottom: 3rem; font-weight: 300;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+    .btn-primary {
+      background: var(--orange); color: #fff;
+      padding: 15px 36px; border-radius: 3px;
+      font-family: var(--font-sub); font-weight: 700; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase;
+      border: 2px solid var(--orange);
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--orange-light); border-color: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,101,0,0.35); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: 15px 36px; border-radius: 3px;
+      font-family: var(--font-sub); font-weight: 700; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase;
+      border: 2px solid rgba(255,255,255,0.3);
+      transition: border-color 0.25s, color 0.25s, transform 0.2s;
+      cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+    .hero-stats {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: rgba(22,22,22,0.96); border-top: 2px solid rgba(255,101,0,0.3);
+      backdrop-filter: blur(12px);
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+    .stat-item {
+      padding: 28px 5vw; border-right: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.25s;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item:hover { background: rgba(255,101,0,0.06); }
+    .stat-num {
+      font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--orange); line-height: 1; margin-bottom: 4px;
+    }
+    .stat-label {
+      font-family: var(--font-sub); font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid);
+    }
+
+    /* ==================== TICKER ==================== */
+    .ticker-wrap {
+      background: var(--orange); overflow: hidden; padding: 12px 0; white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-inner span {
+      font-family: var(--font-sub); font-size: 0.95rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase; color: #fff;
+      padding: 0 3rem;
+    }
+    .ticker-sep { color: rgba(255,255,255,0.5); }
+
+    /* ==================== ABOUT ==================== */
+    #about { background: var(--dark-2); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .about-img-stack { position: relative; }
+    .about-main-img {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover;
+      border-radius: 4px; filter: grayscale(20%);
+    }
+    .about-badge-img {
+      position: absolute; bottom: -30px; right: -30px; width: 55%;
+      aspect-ratio: 1; object-fit: cover; border-radius: 4px;
+      border: 5px solid var(--dark-2); filter: grayscale(20%);
+    }
+    .about-year {
+      position: absolute; top: 24px; left: -24px;
+      background: var(--orange); color: #fff;
+      padding: 16px 20px; border-radius: 3px;
+      font-family: var(--font-display); font-size: 2.5rem; line-height: 1;
+      writing-mode: vertical-rl; text-orientation: mixed;
+    }
+    .about-text { padding-bottom: 40px; }
+    .about-values {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .value-card {
+      background: var(--dark-3); border-radius: 4px; padding: 1.5rem;
+      border-left: 3px solid var(--orange); transition: transform 0.25s;
+    }
+    .value-card:hover { transform: translateY(-3px); }
+    .value-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .value-title { font-family: var(--font-sub); font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); margin-bottom: 0.4rem; }
+    .value-desc { font-size: 0.88rem; color: var(--mid); line-height: 1.6; }
+
+    /* ==================== PRODUCTS ==================== */
+    #products { background: var(--dark); }
+    .products-header { max-width: 1200px; margin: 0 auto 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; }
+    .products-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+    .product-card {
+      position: relative; overflow: hidden; aspect-ratio: 4/3; cursor: pointer;
+    }
+    .product-card.tall { grid-row: span 2; aspect-ratio: auto; }
+    .product-img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.4s;
+      filter: brightness(0.55) grayscale(30%);
+    }
+    .product-card:hover .product-img { transform: scale(1.08); filter: brightness(0.7) grayscale(0%); }
+    .product-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem;
+    }
+    .product-cat {
+      font-family: var(--font-sub); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange);
+      margin-bottom: 0.4rem;
+    }
+    .product-name {
+      font-family: var(--font-sub); font-size: 1.4rem; font-weight: 700;
+      letter-spacing: 0.05em; color: var(--white); line-height: 1.2; margin-bottom: 0.5rem;
+    }
+    .product-desc { font-size: 0.85rem; color: var(--light); line-height: 1.5; opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; }
+    .product-card:hover .product-desc { opacity: 1; transform: translateY(0); }
+    .product-arrow {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      width: 40px; height: 40px; background: var(--orange);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; opacity: 0; transform: scale(0.7);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .product-card:hover .product-arrow { opacity: 1; transform: scale(1); }
+
+    /* Customization Banner */
+    .custom-banner {
+      max-width: 1200px; margin: 3px auto 0;
+      background: var(--orange); padding: 2.5rem 3rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .custom-banner-text h3 {
+      font-family: var(--font-display); font-size: 2rem; color: #fff; line-height: 1; margin-bottom: 0.3rem;
+    }
+    .custom-banner-text p { font-size: 0.9rem; color: rgba(255,255,255,0.75); }
+    .custom-tags { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .tag {
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.35);
+      color: #fff; padding: 7px 16px; border-radius: 2px;
+      font-family: var(--font-sub); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+
+    /* ==================== SERVICES ==================== */
+    #services { background: var(--dark-3); }
+    .services-wrap { max-width: 1200px; margin: 0 auto; }
+    .services-top { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 5rem; }
+    .services-img {
+      width: 100%; aspect-ratio: 16/10; object-fit: cover;
+      border-radius: 4px;
+    }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .service-card {
+      background: var(--dark-2); border-radius: 4px; padding: 2.5rem 2rem;
+      border-top: 3px solid transparent; transition: border-color 0.3s, transform 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0; opacity: 0;
+      background: linear-gradient(135deg, rgba(255,101,0,0.05), transparent);
+      transition: opacity 0.3s;
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover { border-color: var(--orange); transform: translateY(-5px); }
+    .service-num {
+      font-family: var(--font-display); font-size: 4rem; color: rgba(255,101,0,0.1);
+      line-height: 1; margin-bottom: 1rem;
+    }
+    .service-icon {
+      width: 52px; height: 52px; background: rgba(255,101,0,0.1); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.5rem;
+    }
+    .service-title {
+      font-family: var(--font-sub); font-size: 1.2rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--white); margin-bottom: 0.75rem;
+    }
+    .service-desc { font-size: 0.9rem; color: var(--mid); line-height: 1.7; }
+
+    /* ==================== WHY US ==================== */
+    #why { background: var(--dark); position: relative; overflow: hidden; }
+    #why::before {
+      content: 'AKSHAT'; position: absolute; right: -2%; top: 50%; transform: translateY(-50%);
+      font-family: var(--font-display); font-size: 18vw; color: rgba(255,101,0,0.03);
+      white-space: nowrap; pointer-events: none; user-select: none;
+    }
+    .why-wrap { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
+    .why-list { margin-top: 2.5rem; }
+    .why-item {
+      display: flex; gap: 1.5rem; padding: 2rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: padding-left 0.3s;
+    }
+    .why-item:hover { padding-left: 12px; }
+    .why-item:first-child { border-top: 1px solid rgba(255,255,255,0.06); }
+    .why-num {
+      font-family: var(--font-display); font-size: 1.5rem; color: var(--orange);
+      flex-shrink: 0; width: 32px; line-height: 1.4;
+    }
+    .why-content h4 {
+      font-family: var(--font-sub); font-size: 1.1rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); margin-bottom: 0.4rem;
+    }
+    .why-content p { font-size: 0.9rem; color: var(--mid); line-height: 1.6; }
+    .why-right { display: flex; flex-direction: column; gap: 2px; }
+    .why-img-main {
+      width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 4px 4px 0 0;
+    }
+    .why-img-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .why-img-row img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    }
+    .why-img-row img:last-child { border-radius: 0 0 4px 0; }
+    .why-img-row img:first-child { border-radius: 0 0 0 4px; }
+
+    /* ==================== INDUSTRIES ==================== */
+    #industries { background: var(--dark-2); }
+    .industries-wrap { max-width: 1200px; margin: 0 auto; }
+    .industries-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem;
+    }
+    .industry-card {
+      background: var(--dark-3); border-radius: 4px; padding: 2rem 1.5rem;
+      text-align: center; border: 1px solid var(--dark-4);
+      transition: border-color 0.3s, transform 0.3s, background 0.3s;
+    }
+    .industry-card:hover { border-color: var(--orange); transform: translateY(-5px); background: rgba(255,101,0,0.04); }
+    .industry-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .industry-name {
+      font-family: var(--font-sub); font-size: 1rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--white);
+    }
+    .industries-marquee {
+      margin-top: 4rem; overflow: hidden; border-top: 1px solid var(--dark-4); padding-top: 3rem;
+    }
+    .marquee-track {
+      display: flex; gap: 3rem; align-items: center;
+      animation: ticker 20s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      flex-shrink: 0; font-family: var(--font-sub); font-size: 1.2rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey);
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .marquee-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+
+    /* ==================== GALLERY ==================== */
+    #gallery { background: var(--dark); }
+    .gallery-wrap { max-width: 1200px; margin: 0 auto; }
+    .gallery-header { margin-bottom: 3rem; }
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 3px;
+    }
+    .gallery-item {
+      position: relative; overflow: hidden; cursor: pointer;
+    }
+    .gallery-item.wide { grid-column: span 2; }
+    .gallery-item.tall { grid-row: span 2; }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.3s;
+      filter: brightness(0.7);
+    }
+    .gallery-item:hover img { transform: scale(1.06); filter: brightness(0.9); }
+    .gallery-item-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(255,101,0,0.7), transparent);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; align-items: flex-end; padding: 1.5rem;
+    }
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+    .gallery-item-label {
+      font-family: var(--font-sub); font-size: 1rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: #fff;
+    }
+
+    /* ==================== CONTACT ==================== */
+    #contact { background: var(--dark-3); }
+    .contact-wrap { max-width: 1200px; margin: 0 auto; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; margin-top: 3rem; }
+    .contact-card {
+      background: var(--dark-2); border-radius: 4px; overflow: hidden;
+    }
+    .contact-card-header {
+      background: var(--orange); padding: 2rem;
+    }
+    .contact-card-header h3 {
+      font-family: var(--font-display); font-size: 2rem; color: #fff; margin-bottom: 0.3rem;
+    }
+    .contact-card-header p { font-size: 0.9rem; color: rgba(255,255,255,0.75); }
+    .contact-details { padding: 2rem; display: flex; flex-direction: column; gap: 2rem; }
+    .contact-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .contact-item-icon {
+      width: 44px; height: 44px; background: rgba(255,101,0,0.1); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .contact-item-text .label {
+      font-family: var(--font-sub); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.3rem;
+    }
+    .contact-item-text .value { font-size: 0.95rem; color: var(--light); line-height: 1.6; }
+    .contact-item-text a { color: var(--light); transition: color 0.2s; }
+    .contact-item-text a:hover { color: var(--orange); }
+    .contact-map {
+      width: 100%; height: 100%; min-height: 420px; border: none;
+      border-radius: 4px; filter: grayscale(100%) brightness(0.7) invert(10%);
+    }
+    .map-placeholder {
+      width: 100%; height: 100%; min-height: 420px;
+      background: var(--dark-4); border-radius: 4px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1rem; border: 1px solid var(--grey);
+    }
+    .map-placeholder a.map-btn {
+      background: var(--orange); color: #fff;
+      padding: 14px 28px; border-radius: 3px;
+      font-family: var(--font-sub); font-size: 1rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.25s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .map-placeholder a.map-btn:hover { background: var(--orange-light); }
+    .map-placeholder .map-icon { font-size: 3rem; }
+    .map-placeholder p { font-size: 0.9rem; color: var(--mid); text-align: center; max-width: 240px; }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      background: var(--dark); border-top: 1px solid var(--dark-4);
+      padding: 60px 5vw 30px;
+    }
+    .footer-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-brand p { font-size: 0.9rem; color: var(--mid); line-height: 1.7; margin: 1rem 0 1.5rem; max-width: 300px; }
+    .footer-msme {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,101,0,0.1); border: 1px solid rgba(255,101,0,0.3);
+      padding: 8px 14px; border-radius: 3px;
+      font-family: var(--font-sub); font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange);
+    }
+    .footer-col h5 {
+      font-family: var(--font-sub); font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase; color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul li a {
+      font-size: 0.9rem; color: var(--mid); transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--orange); }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      border-top: 1px solid var(--dark-4); padding-top: 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.85rem; color: var(--grey); }
+    .footer-bottom span { color: var(--orange); }
+
+    /* ==================== ANIMATIONS ==================== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ==================== SCROLL TO TOP ==================== */
+    .scroll-top {
+      position: fixed; bottom: 30px; right: 30px; z-index: 500;
+      width: 48px; height: 48px; background: var(--orange);
+      border-radius: 4px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; cursor: pointer;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s, background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 20px rgba(255,101,0,0.4);
+    }
+    .scroll-top.visible { opacity: 1; visibility: visible; }
+    .scroll-top:hover { background: var(--orange-light); transform: translateY(-3px); }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .product-card.tall { grid-row: span 1; aspect-ratio: 4/3; }
+      .industries-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-masonry { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.wide { grid-column: span 1; }
+      .gallery-item.tall { grid-row: span 1; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .services-top, .why-wrap, .contact-grid { grid-template-columns: 1fr; }
+      .about-badge-img { display: none; }
+      .about-year { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr; gap: 2px; }
+      .products-header { grid-template-columns: 1fr; }
+      .industries-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-masonry { grid-template-columns: 1fr 1fr; }
+      .why-img-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hero-title { font-size: clamp(3rem, 11vw, 6rem); }
+      .hero-stats .stat-item { padding: 20px 5vw; }
+    }
+    @media (max-width: 480px) {
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .custom-banner { flex-direction: column; align-items: flex-start; }
+      section { padding: 70px 5vw; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <span class="logo-akshat">AKSHAT</span>
+    <span class="logo-industries">Industries</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#industries">Clients</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:+918600002610" class="nav-cta">📞 Call Now</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#products" onclick="closeMenu()">Products</a>
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#industries" onclick="closeMenu()">Clients</a>
+  <a href="#gallery" onclick="closeMenu()">Gallery</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🏗️ Nagpur, Maharashtra — Est. 2000+</div>
+    <h1 class="hero-title">
+      ENGINEERING<br><span class="highlight">STRONGER</span><br>FOUNDATIONS
+    </h1>
+    <p class="hero-subtitle">India's trusted manufacturer of precast construction machinery. From vibrator tables to batching plants — built to last, built to deliver.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Explore Products</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num" data-target="20">0</div>
+      <div class="stat-label">Years of Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="500">0</div>
+      <div class="stat-label">Clients Served</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">PAN</div>
+      <div class="stat-label">India Presence</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">MSME</div>
+      <div class="stat-label">Registered Company</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TICKER ==================== -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span>Vibrator Tables <span class="ticker-sep">•</span></span>
+    <span>Pan Mixers <span class="ticker-sep">•</span></span>
+    <span>Concrete Mixers <span class="ticker-sep">•</span></span>
+    <span>Paver Block Machines <span class="ticker-sep">•</span></span>
+    <span>Fly Ash Brick Machines <span class="ticker-sep">•</span></span>
+    <span>Hydraulic Trolleys <span class="ticker-sep">•</span></span>
+    <span>Batching Plants <span class="ticker-sep">•</span></span>
+    <span>M-Sand Machines <span class="ticker-sep">•</span></span>
+    <span>Organic Fertiliser Machines <span class="ticker-sep">•</span></span>
+    <span>Agricultural Machinery <span class="ticker-sep">•</span></span>
+    <span>Steel Mould Systems <span class="ticker-sep">•</span></span>
+    <span>Custom Solutions <span class="ticker-sep">•</span></span>
+    <!-- Duplicate for seamless loop -->
+    <span>Vibrator Tables <span class="ticker-sep">•</span></span>
+    <span>Pan Mixers <span class="ticker-sep">•</span></span>
+    <span>Concrete Mixers <span class="ticker-sep">•</span></span>
+    <span>Paver Block Machines <span class="ticker-sep">•</span></span>
+    <span>Fly Ash Brick Machines <span class="ticker-sep">•</span></span>
+    <span>Hydraulic Trolleys <span class="ticker-sep">•</span></span>
+    <span>Batching Plants <span class="ticker-sep">•</span></span>
+    <span>M-Sand Machines <span class="ticker-sep">•</span></span>
+    <span>Organic Fertiliser Machines <span class="ticker-sep">•</span></span>
+    <span>Agricultural Machinery <span class="ticker-sep">•</span></span>
+    <span>Steel Mould Systems <span class="ticker-sep">•</span></span>
+    <span>Custom Solutions <span class="ticker-sep">•</span></span>
+  </div>
+</div>
+
+<!-- ==================== ABOUT ==================== -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-stack fade-in">
+      <img class="about-main-img"
+        src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=700&h=900&fit=crop&q=80"
+        alt="Akshat Industries Manufacturing Facility" />
+      <img class="about-badge-img"
+        src="https://images.unsplash.com/photo-1565992441121-4367b2371654?w=500&h=500&fit=crop&q=80"
+        alt="Industrial Equipment" />
+      <div class="about-year">20+</div>
+    </div>
+    <div class="about-text fade-in">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Built on <span>Trust</span> &amp; Technical Excellence</h2>
+      <p class="section-body">Established in Nagpur, Maharashtra under the visionary leadership of <strong style="color:var(--white)">Mr. Vipul Vimal Jain</strong>, Akshat Industries began as a focused manufacturing unit dedicated to the precast construction sector. Over two decades, we've grown into a nationally recognized manufacturer, exporter, and service provider — trusted by builders, contractors, infrastructure developers, and government projects across India and beyond.</p>
+      <p class="section-body" style="margin-top:1rem;">Our foundation is built on engineering precision, product durability, and an unwavering commitment to customer satisfaction.</p>
+
+      <div class="about-values">
+        <div class="value-card fade-in">
+          <div class="value-icon">🎯</div>
+          <div class="value-title">Our Mission</div>
+          <div class="value-desc">Deliver reliable, scalable, and cost-effective machinery solutions tailored to every client's operational need.</div>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-icon">⚙️</div>
+          <div class="value-title">Engineering First</div>
+          <div class="value-desc">Every machine is designed for maximum durability, optimal performance, and minimal downtime.</div>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-icon">🌐</div>
+          <div class="value-title">Pan-India Reach</div>
+          <div class="value-desc">Serving clients across all major Indian states and expanding to international markets.</div>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-icon">🔧</div>
+          <div class="value-title">After-Sales Support</div>
+          <div class="value-desc">Dedicated technical assistance from installation through the machine's entire service life.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRODUCTS ==================== -->
+<section id="products">
+  <div class="products-header fade-in">
+    <div>
+      <div class="section-label">What We Make</div>
+      <h2 class="section-title">Our <span>Product</span> Range</h2>
+    </div>
+    <p class="section-body" style="margin-top:0">From high-capacity batching plants to precision vibrator tables — every machine engineered to outperform in India's toughest construction environments.</p>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card tall fade-in">
+      <img class="product-img"
+        src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=900&fit=crop&q=80"
+        alt="Vibrator Tables" />
+      <div class="product-overlay">
+        <div>
+          <div class="product-cat">Precast Machinery</div>
+          <div class="product-name">Vibrator Tables</div>
+          <div class="product-desc">High-frequency vibration technology for dense, void-free precast concrete elements. Available in custom sizes and motor capacities.</div>
+        </div>
+      </div>
+      <div class="product-arrow">→</div>
+    </div>
+
+    <div class="product-card fade-in">
+      <img class="product-img"
+        src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&h=450&fit=crop&q=80"
+        alt="Pan Mixers & Concrete Mixers" />
+      <div class="product-overlay">
+        <div>
+          <div class="product-cat">Mixing Systems</div>
+          <div class="product-name">Pan &amp; Concrete Mixers</div>
+          <div class="product-desc">Heavy-duty pan mixers and concrete mixers designed for consistent mix quality and high throughput.</div>
+        </div>
+      </div>
+      <div class="product-arrow">→</div>
+    </div>
+
+    <div class="product-card fade-in">
+      <img class="product-img"
+        src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=450&fit=crop&q=80"
+        alt="Batching Plants" />
+      <div class="product-overlay">
+        <div>
+          <div class="product-cat">Production Plants</div>
+          <div class="product-name">Batching Plants</div>
+          <div class="product-desc">Scalable concrete batching solutions for large infrastructure and precast manufacturing operations.</div>
+        </div>
+      </div>
+      <div class="product-arrow">→</div>
+    </div>
+
+    <div class="product-card fade-in">
+      <img class="product-img"
+        src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600&h=450&fit=crop&q=80"
+        alt="Paver Block Machines" />
+      <div class="product-overlay">
+        <div>
+          <div class="product-cat">Block Making</div>
+          <div class="product-name">Paver Block &amp; Fly Ash Brick Machines</div>
+          <div class="product-desc">High-output block and brick forming machines for pavers, fly ash bricks, and hollow blocks.</div>
+        </div>
+      </div>
+      <div class="product-arrow">→</div>
+    </div>
+
+    <div class="product-card fade-in">
+      <img class="product-img"
+        src="https://images.unsplash.com/photo-1567361808960-af0dff4eea32?w=600&h=450&fit=crop&q=80"
+        alt="Steel Mould Systems" />
+      <div class="product-overlay">
+        <div>
+          <div class="product-cat">Mould Systems</div>
+          <div class="product-name">Steel Moulds &amp; Fencing Wall Moulds</div>
+          <div class="product-desc">Precision fabricated steel mould systems for precast walls, fencing panels, and structural elements.</div>
+        </div>
+      </div>
+      <div class="product-arrow">→</div>
+    </div>
+
+    <div class="product-card fade-in">
+      <img class="product-img"
+        src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600&h=450&fit=crop&q=80"
+        alt="Organic & Bio-Fuel Machinery" />
+      <div class="product-overlay">
+        <div>
+          <div class="product-cat">Sustainable Machinery</div>
+          <div class="product-name">Organic &amp; Bio-Fuel Machines</div>
+          <div class="product-desc">Organic fertiliser machines, biomass pallet making machines, and M-Sand machines for sustainable production.</div>
+        </div>
+      </div>
+      <div class="product-arrow">→</div>
+    </div>
+  </div>
+
+  <div class="custom-banner fade-in">
+    <div class="custom-banner-text">
+      <h3>CUSTOMIZATION AVAILABLE</h3>
+      <p>Every machine engineered to your exact specifications</p>
+    </div>
+    <div class="custom-tags">
+      <span class="tag">⚙️ Size &amp; Dimensions</span>
+      <span class="tag">🤖 Automation Level</span>
+      <span class="tag">⚡ Motor Capacity</span>
+      <span class="tag">🎨 Surface Finish</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICES ==================== -->
+<section id="services">
+  <div class="services-wrap">
+    <div class="services-top fade-in">
+      <div>
+        <div class="section-label">What We Offer</div>
+        <h2 class="section-title">End-to-End <span>Services</span></h2>
+        <p class="section-body">Our relationship with clients doesn't end at delivery. We provide comprehensive support from manufacturing consultation through installation, commissioning, and ongoing technical assistance.</p>
+      </div>
+      <img class="services-img"
+        src="https://images.unsplash.com/photo-1621905251189-08b45249be91?w=800&h=500&fit=crop&q=80"
+        alt="Akshat Industries Service" />
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-num">01</div>
+        <div class="service-icon">🏭</div>
+        <div class="service-title">Custom Manufacturing</div>
+        <div class="service-desc">Every machine is engineered to your project's specific requirements — capacity, automation level, motor power, dimensions, and surface treatment.</div>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-num">02</div>
+        <div class="service-icon">🔩</div>
+        <div class="service-title">Installation &amp; Commissioning</div>
+        <div class="service-desc">Our technical team handles complete installation, calibration, and commissioning at your site to ensure optimal machine performance from day one.</div>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-num">03</div>
+        <div class="service-icon">🛠️</div>
+        <div class="service-title">Maintenance &amp; Support</div>
+        <div class="service-desc">Scheduled maintenance programs, emergency technical support, and genuine spare parts supply to maximize machine uptime and longevity.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WHY US ==================== -->
+<section id="why">
+  <div class="why-wrap">
+    <div>
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">The <span>Akshat</span> Advantage</h2>
+      <p class="section-body">Two decades of experience, a skilled manufacturing team, and an obsession with quality make Akshat Industries the preferred choice for construction machinery.</p>
+
+      <div class="why-list">
+        <div class="why-item fade-in">
+          <div class="why-num">01</div>
+          <div class="why-content">
+            <h4>20+ Years of Proven Expertise</h4>
+            <p>Decades of hands-on experience in manufacturing construction machinery with deep technical knowledge of every product we build.</p>
+          </div>
+        </div>
+        <div class="why-item fade-in">
+          <div class="why-num">02</div>
+          <div class="why-content">
+            <h4>High-Quality Fabrication</h4>
+            <p>Premium-grade materials, modern fabrication processes, and rigorous quality checks ensure exceptional durability and strength.</p>
+          </div>
+        </div>
+        <div class="why-item fade-in">
+          <div class="why-num">03</div>
+          <div class="why-content">
+            <h4>Customized Engineering Solutions</h4>
+            <p>We design machines around your operational requirements — not the other way around. True tailored manufacturing.</p>
+          </div>
+        </div>
+        <div class="why-item fade-in">
+          <div class="why-num">04</div>
+          <div class="why-content">
+            <h4>MSME Registered &amp; Compliant</h4>
+            <p>Formally registered, fully compliant, and backed by government recognition — ensuring peace of mind for all procurement processes.</p>
+          </div>
+        </div>
+        <div class="why-item fade-in">
+          <div class="why-num">05</div>
+          <div class="why-content">
+            <h4>Timely Delivery, Always</h4>
+            <p>Structured production schedules and supply chain management ensure your machinery arrives when you need it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-right fade-in">
+      <img class="why-img-main"
+        src="https://images.unsplash.com/photo-1539186607009-5b21e4810dc2?w=800&h=500&fit=crop&q=80"
+        alt="Manufacturing Excellence" />
+      <div class="why-img-row">
+        <img
+          src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&h=300&fit=crop&q=80"
+          alt="Construction Site" />
+        <img
+          src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=400&h=300&fit=crop&q=80"
+          alt="Infrastructure Development" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INDUSTRIES ==================== -->
+<section id="industries">
+  <div class="industries-wrap">
+    <div class="fade-in">
+      <div class="section-label">Who We Serve</div>
+      <h2 class="section-title">Built for Every <span>Industry</span></h2>
+      <p class="section-body">From government infrastructure projects to private developers, our machines power construction across India's most critical sectors.</p>
+    </div>
+
+    <div class="industries-grid">
+      <div class="industry-card fade-in">
+        <span class="industry-icon">🏗️</span>
+        <div class="industry-name">Infrastructure Projects</div>
+      </div>
+      <div class="industry-card fade-in">
+        <span class="industry-icon">🏢</span>
+        <div class="industry-name">Real Estate &amp; Builders</div>
+      </div>
+      <div class="industry-card fade-in">
+        <span class="industry-icon">🛣️</span>
+        <div class="industry-name">Road &amp; Highway</div>
+      </div>
+      <div class="industry-card fade-in">
+        <span class="industry-icon">🏛️</span>
+        <div class="industry-name">Government Projects</div>
+      </div>
+      <div class="industry-card fade-in">
+        <span class="industry-icon">🧱</span>
+        <div class="industry-name">Precast Manufacturers</div>
+      </div>
+      <div class="industry-card fade-in">
+        <span class="industry-icon">🌿</span>
+        <div class="industry-name">Organic &amp; Agri Sector</div>
+      </div>
+      <div class="industry-card fade-in">
+        <span class="industry-icon">🏭</span>
+        <div class="industry-name">Industrial Contractors</div>
+      </div>
+      <div class="industry-card fade-in">
+        <span class="industry-icon">🌍</span>
+        <div class="industry-name">Export &amp; International</div>
+      </div>
+    </div>
+
+    <div class="industries-marquee">
+      <div class="marquee-track">
+        <div class="marquee-item"><span class="marquee-dot"></span>Nagpur</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Mumbai</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Delhi</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Pune</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Hyderabad</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Bengaluru</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Chennai</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Kolkata</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Ahmedabad</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Jaipur</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>International Markets</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Pan India</div>
+        <!-- Duplicate -->
+        <div class="marquee-item"><span class="marquee-dot"></span>Nagpur</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Mumbai</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Delhi</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Pune</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Hyderabad</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Bengaluru</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Chennai</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Kolkata</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Ahmedabad</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Jaipur</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>International Markets</div>
+        <div class="marquee-item"><span class="marquee-dot"></span>Pan India</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GALLERY ==================== -->
+<section id="gallery">
+  <div class="gallery-wrap">
+    <div class="gallery-header fade-in">
+      <div class="section-label">Visual Showcase</div>
+      <h2 class="section-title">Our Work in <span>Action</span></h2>
+    </div>
+
+    <div class="gallery-masonry">
+      <div class="gallery-item wide tall fade-in" style="min-height:320px">
+        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=900&h=600&fit=crop&q=80" alt="Construction Machinery" />
+        <div class="gallery-item-overlay"><div class="gallery-item-label">Construction Machinery</div></div>
+      </div>
+      <div class="gallery-item fade-in" style="min-height:160px">
+        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=500&h=320&fit=crop&q=80" alt="Industrial Equipment" />
+        <div class="gallery-item-overlay"><div class="gallery-item-label">Industrial Equipment</div></div>
+      </div>
+      <div class="gallery-item fade-in" style="min-height:160px">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&h=320&fit=crop&q=80" alt="Concrete Work" />
+        <div class="gallery-item-overlay"><div class="gallery-item-label">Precast Concrete</div></div>
+      </div>
+      <div class="gallery-item fade-in" style="min-height:160px">
+        <img src="https://images.unsplash.com/photo-1565992441121-4367b2371654?w=500&h=320&fit=crop&q=80" alt="Manufacturing Plant" />
+        <div class="gallery-item-overlay"><div class="gallery-item-label">Manufacturing Plant</div></div>
+      </div>
+      <div class="gallery-item fade-in" style="min-height:160px">
+        <img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=500&h=320&fit=crop&q=80" alt="Construction Site" />
+        <div class="gallery-item-overlay"><div class="gallery-item-label">Construction Site</div></div>
+      </div>
+      <div class="gallery-item fade-in" style="min-height:160px">
+        <img src="https://images.unsplash.com/photo-1539186607009-5b21e4810dc2?w=500&h=320&fit=crop&q=80" alt="Industrial Operations" />
+        <div class="gallery-item-overlay"><div class="gallery-item-label">Industrial Operations</div></div>
+      </div>
+      <div class="gallery-item fade-in" style="min-height:160px">
+        <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=500&h=320&fit=crop&q=80" alt="Infrastructure" />
+        <div class="gallery-item-overlay"><div class="gallery-item-label">Infrastructure Projects</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="fade-in">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Build <span>Together</span></h2>
+      <p class="section-body">Have a project in mind? Looking for a specific machine or custom solution? Reach out to us directly and our team will get back to you promptly.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card fade-in">
+        <div class="contact-card-header">
+          <h3>AKSHAT INDUSTRIES</h3>
+          <p>Nagpur, Maharashtra — India</p>
+        </div>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <div class="label">Address</div>
+              <div class="value">Plot No. 16 &amp; 17, Nari Industrial Area,<br>TekaNaka, Near Automotive Square,<br>Nagpur, Maharashtra</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div class="contact-item-text">
+              <div class="label">Phone</div>
+              <div class="value"><a href="tel:+918600002610">+91 86000 02610</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div class="contact-item-text">
+              <div class="label">Email</div>
+              <div class="value"><a href="mailto:vipuljain1972@yahoo.com">vipuljain1972@yahoo.com</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">⏰</div>
+            <div class="contact-item-text">
+              <div class="label">Working Hours</div>
+              <div class="value">Monday – Saturday<br>9:00 AM – 6:00 PM</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🏢</div>
+            <div class="contact-item-text">
+              <div class="label">Registration</div>
+              <div class="value">MSME Registered Company</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-in map-placeholder">
+        <div class="map-icon">📍</div>
+        <p>Nari Industrial Area, TekaNaka, Nagpur, Maharashtra</p>
+        <a class="map-btn" href="https://maps.app.goo.gl/pP5sJWv5vQHs8ZBs5?g_st=ic" target="_blank" rel="noopener">
+          📍 Open in Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand fade-in">
+      <div class="nav-logo" style="margin-bottom:1rem">
+        <span class="logo-akshat">AKSHAT</span>
+        <span class="logo-industries">Industries</span>
+      </div>
+      <p>A leading manufacturer and supplier of precast construction machinery based in Nagpur. Serving builders, contractors, and infrastructure developers across India and international markets since 2000+.</p>
+      <div class="footer-msme">✅ MSME Registered</div>
+    </div>
+
+    <div class="footer-col fade-in">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="#products">Vibrator Tables</a></li>
+        <li><a href="#products">Pan Mixers</a></li>
+        <li><a href="#products">Concrete Mixers</a></li>
+        <li><a href="#products">Batching Plants</a></li>
+        <li><a href="#products">Paver Block Machines</a></li>
+        <li><a href="#products">Steel Mould Systems</a></li>
+        <li><a href="#products">M-Sand Machines</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col fade-in">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#industries">Industries</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col fade-in">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+918600002610">+91 86000 02610</a></li>
+        <li><a href="mailto:vipuljain1972@yahoo.com">vipuljain1972@yahoo.com</a></li>
+        <li><a href="#contact">Nari Industrial Area</a></li>
+        <li><a href="#contact">TekaNaka, Nagpur</a></li>
+        <li><a href="#contact">Maharashtra, India</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 <span>Akshat Industries Pvt. Ltd.</span> — All Rights Reserved.</p>
+    <p>Designed with <span>♥</span> for Engineering Excellence</p>
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<div class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</div>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+    // Scroll to top button
+    const scrollBtn = document.getElementById('scrollTop');
+    if (window.scrollY > 400) {
+      scrollBtn.classList.add('visible');
+    } else {
+      scrollBtn.classList.remove('visible');
+    }
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Scroll to top
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Counter animation
+  function animateCounter(el) {
+    const target = parseInt(el.getAttribute('data-target'));
+    if (!target) return;
+    const suffix = target >= 20 && target < 100 ? '+' : target >= 100 ? '+' : '+';
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      el.textContent = Math.floor(current) + suffix;
+    }, 25);
+  }
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Trigger counter if applicable
+        const counter = entry.target.querySelector('[data-target]') || entry.target;
+        if (counter.hasAttribute && counter.hasAttribute('data-target')) {
+          animateCounter(counter);
+        }
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Trigger stat counters separately
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('[data-target]').forEach(animateCounter);
+        statObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  const heroStats = document.querySelector('.hero-stats');
+  if (heroStats) statObserver.observe(heroStats);
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        const offset = 72;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
